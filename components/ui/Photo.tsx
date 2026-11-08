@@ -10,7 +10,7 @@ export default function Photo({ src, alt, className = "", sizes = "100vw", prior
   return (
     <div className={`${pos} overflow-hidden bg-slate-200 ${className}`}>
       {src && !failed && (
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority}
+        <Image src={src} alt={alt} fill sizes={sizes} preload={priority}
           onError={() => setFailed(true)} className="object-contain" />
       )}
     </div>

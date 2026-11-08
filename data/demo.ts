@@ -8,8 +8,11 @@ export const DEMO_CATEGORIES: Category[] = [
   { slug: "offroad", name: "سيارات الدفع الرباعي", name_en: "4x4 cars", seats: 7, bags: 5, image: "/images/categories/offroad.jpg", sort_order: 4 },
 ];
 
-const car = (id: string, name: string, nameEn: string, category: string, seats: number, year: number): Car => {
-  const image = `/images/cars/${id}.jpg`;
+// id بشكل uuid زي Supabase عشان روابط صفحات السيارات تشتغل نفس الطريقة
+let seq = 0;
+const car = (key: string, name: string, nameEn: string, category: string, seats: number, year: number): Car => {
+  const image = `/images/cars/${key}.jpg`;
+  const id = `${(++seq).toString(16).padStart(8, "0")}-0000-4000-8000-000000000000`;
   return {
     id, name, nameEn, category, seats, year,
     transmission: "أوتوماتيك",

@@ -17,3 +17,18 @@
   max-width: 72rem;
   padding-inline: 1rem;
 }
+
+/* خلفية الأقسام الغامقة في صفحات الفئات والسيارات: لمعة ذهبي زي اللوجو + أخضر خفيف */
+@utility hero-glow {
+  background-image:
+    radial-gradient(52rem 26rem at 12% -12%, rgb(245 184 46 / 0.17), transparent 62%),
+    radial-gradient(40rem 22rem at 100% 115%, rgb(16 185 129 / 0.14), transparent 60%);
+}
+
+/* سكرول أفقي من غير ما يظهر الـ scrollbar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

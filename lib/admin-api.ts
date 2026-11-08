@@ -4,7 +4,8 @@ import type { Category } from "@/data/categories";
 import type { Car } from "@/data/cars";
 
 /* ---------- الفئات ---------- */
-export const adminGetCategories = () => getCategories();
+// الداشبورد بيفضل زي ما هو: لو حصل error يعرض قايمة فاضية
+export const adminGetCategories = () => getCategories().catch((): Category[] => []);
 
 export async function saveCategory(c: Category, isNew: boolean): Promise<string | null> {
   const { error } = isNew
@@ -20,7 +21,7 @@ export async function deleteCategory(slug: string): Promise<string | null> {
 }
 
 /* ---------- السيارات ---------- */
-export const adminGetCars = () => getCars(false);
+export const adminGetCars = () => getCars(false).catch((): Car[] => []);
 
 export async function saveCar(car: Car): Promise<string | null> {
   const row = carToRow(car);

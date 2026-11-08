@@ -36,9 +36,14 @@ export const carToRow = (c: Omit<Car, "id">) => ({
   is_active: c.isActive,
 });
 
+/*
+ * لو Supabase رجّع error بنرمي exception بدل ما نرجّع []:
+ * كده الـ ISR بيفضل يعرض آخر نسخة سليمة من الصفحة بدل ما يخزّن صفحة فاضية أو 404.
+ */
 export async function getCategories(): Promise<Category[]> {
   if (!hasSupabase) return DEMO_CATEGORIES;
-  const { data } = await supabase.from("categories").select("*").order("sort_order").order("name");
+  const { data, error } = await supabase.from("categories").select("*").order("sort_order").order("name");
+  if (error) throw new Error(`categories: ${error.message}`);
   return data ?? [];
 }
 
@@ -47,6 +52,7 @@ export async function getCars(onlyActive = true): Promise<Car[]> {
   if (!hasSupabase) return DEMO_CARS;
   let q = supabase.from("cars").select("*").order("created_at");
   if (onlyActive) q = q.eq("is_active", true);
-  const { data } = await q;
+  const { data, error } = await q;
+  if (error) throw new Error(`cars: ${error.message}`);
   return (data ?? []).map(carFromRow);
 }

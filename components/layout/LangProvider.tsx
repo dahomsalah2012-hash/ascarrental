@@ -1,15 +1,14 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
 import { DICT, type Lang } from "@/lib/dict";
-import { SEO } from "@/data/seo";
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void };
 const LangContext = createContext<Ctx>({ lang: "ar", setLang: () => {} });
 
+// عنوان التاب بيتظبط في كل صفحة عن طريق <DocTitle /> (عشان كل صفحة ليها عنوانها)
 function applyLang(l: Lang) {
   document.documentElement.lang = l;
   document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
-  document.title = SEO[l].title;
 }
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
@@ -28,7 +27,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setLang = (l: Lang) => {
-    document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax`;
+    document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
     applyLang(l);
     setLangState(l);
   };

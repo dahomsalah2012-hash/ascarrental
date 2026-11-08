@@ -1,5 +1,10 @@
 export type Lang = "ar" | "en";
 
+/** عدد السيارات بالعربي بشكل صحيح نحويًا */
+const arCarsCount = (n: number) =>
+  n === 1 ? "سيارة واحدة" : n === 2 ? "سيارتان" : n >= 3 && n <= 10 ? `${n} سيارات` : `${n} سيارة`;
+const yearText = (prefix: string, year: number | null) => (year ? ` ${prefix} ${year}` : "");
+
 const ar = {
   brand: "ASCarRental",
   metaDesc: "تأجير سيارات بأفضل الأسعار وخدمة موثوقة لتجربة سفر مريحة وآمنة",
@@ -99,6 +104,53 @@ const ar = {
     call: "اتصل بنا",
     whatsapp: "تواصل عبر واتساب",
     message: "مرحباً، أريد الاستفسار عن تأجير سيارة",
+  },
+  catalog: {
+    home: "الرئيسية",
+    breadcrumb: "مسار التنقل",
+    eyebrow: "تأجير سيارات",
+    categoryIntro: (name: string, seats: number, bags: number) =>
+      `استأجر ${name} بسائق أو بدون سائق في القاهرة والجيزة والشيخ زايد. سيارات حديثة ونظيفة تتسع حتى ${seats} ركاب و${bags} حقائب، مع تأمين شامل وتوصيل واستلام من المطار.`,
+    carsCount: arCarsCount,
+    upToSeats: (n: number) => `حتى ${n} ركاب`,
+    bagsCount: (n: number) => `${n} حقائب`,
+    available: "متاحة للحجز",
+    availableCars: "السيارات المتاحة",
+    otherCategories: "تصفح فئات أخرى",
+    details: "التفاصيل",
+    viewCategory: "صفحة الفئة",
+    emptyTitle: "لا توجد سيارات متاحة في هذه الفئة حالياً",
+    emptyText: "تواصل معنا وسنوفر لك السيارة المناسبة في أسرع وقت.",
+    askWhatsapp: "استفسر عبر واتساب",
+    callUs: "اتصل بنا",
+    specs: "المواصفات",
+    features: "المميزات",
+    seats: "عدد الركاب",
+    bags: "الحقائب",
+    transmission: "ناقل الحركة",
+    fuel: "الوقود",
+    model: "الموديل",
+    category: "الفئة",
+    bookThis: "احجز هذه السيارة",
+    driverNote: "متاحة بسائق أو بدون سائق",
+    perks: ["تأمين شامل", "توصيل واستلام من المطار", "دعم على مدار الساعة"],
+    similar: "سيارات قد تعجبك",
+    carIntro: (name: string, year: number | null) =>
+      `استأجر ${name}${yearText("موديل", year)} بسائق أو بدون سائق، مع تأمين شامل وخدمة توصيل واستلام في القاهرة والجيزة والشيخ زايد.`,
+    carMsg: (name: string, year: number | null) =>
+      `مرحباً، أريد الاستفسار عن تأجير ${name}${yearText("موديل", year)}`,
+    categoryMsg: (name: string) => `مرحباً، أريد الاستفسار عن ${name}`,
+    gallery: {
+      prev: "الصورة السابقة",
+      next: "الصورة التالية",
+      image: (i: number, n: number) => `الصورة ${i} من ${n}`,
+    },
+    notFound: {
+      title: "الصفحة غير موجودة",
+      text: "ممكن تكون السيارة اتشالت أو الرابط اتغيّر. تقدر تتصفح السيارات المتاحة من الرئيسية.",
+      home: "العودة للرئيسية",
+      browse: "تصفح السيارات",
+    },
   },
   transmission: { "أوتوماتيك": "أوتوماتيك", "يدوي": "يدوي" } as Record<string, string>,
   fuels: { "بنزين": "بنزين", "ديزل": "ديزل", "هايبرد": "هايبرد", "كهرباء": "كهرباء" } as Record<string, string>,
@@ -205,6 +257,53 @@ const en: Dict = {
     call: "Call us",
     whatsapp: "Chat on WhatsApp",
     message: "Hello, I would like to inquire about renting a car",
+  },
+  catalog: {
+    home: "Home",
+    breadcrumb: "Breadcrumb",
+    eyebrow: "Car rental",
+    categoryIntro: (name: string, seats: number, bags: number) =>
+      `Rent ${name} with or without a driver in Cairo, Giza and Sheikh Zayed. Modern, clean cars seating up to ${seats} passengers with room for ${bags} bags, full insurance and airport delivery.`,
+    carsCount: (n: number) => (n === 1 ? "1 car" : `${n} cars`),
+    upToSeats: (n: number) => `Up to ${n} seats`,
+    bagsCount: (n: number) => `${n} bags`,
+    available: "Available to book",
+    availableCars: "Available cars",
+    otherCategories: "Browse other categories",
+    details: "Details",
+    viewCategory: "Category page",
+    emptyTitle: "No cars are currently available in this category",
+    emptyText: "Contact us and we'll find the right car for you as soon as possible.",
+    askWhatsapp: "Ask on WhatsApp",
+    callUs: "Call us",
+    specs: "Specifications",
+    features: "Features",
+    seats: "Seats",
+    bags: "Bags",
+    transmission: "Transmission",
+    fuel: "Fuel",
+    model: "Model",
+    category: "Category",
+    bookThis: "Book this car",
+    driverNote: "Available with or without a driver",
+    perks: ["Full insurance", "Airport pick-up & drop-off", "24/7 support"],
+    similar: "You may also like",
+    carIntro: (name: string, year: number | null) =>
+      `Rent the ${name}${yearText("model", year)} with or without a driver, with full insurance and delivery in Cairo, Giza and Sheikh Zayed.`,
+    carMsg: (name: string, year: number | null) =>
+      `Hello, I would like to inquire about renting the ${name}${yearText("model", year)}`,
+    categoryMsg: (name: string) => `Hello, I would like to inquire about ${name}`,
+    gallery: {
+      prev: "Previous image",
+      next: "Next image",
+      image: (i: number, n: number) => `Image ${i} of ${n}`,
+    },
+    notFound: {
+      title: "Page not found",
+      text: "The car may have been removed or the link has changed. You can browse the available cars from the home page.",
+      home: "Back to home",
+      browse: "Browse cars",
+    },
   },
   transmission: { "أوتوماتيك": "Automatic", "يدوي": "Manual" },
   fuels: { "بنزين": "Petrol", "ديزل": "Diesel", "هايبرد": "Hybrid", "كهرباء": "Electric" },

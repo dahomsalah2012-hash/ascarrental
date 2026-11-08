@@ -18,12 +18,18 @@ create table cars (
   seats int not null default 5,
   transmission text not null default 'أوتوماتيك',
   image text not null default '',
+  images text[] not null default '{}', -- كل صور السيارة (الأولى = الرئيسية)
   year int,
   fuel text,
   features text[] not null default '{}',
   is_active boolean not null default true,
   created_at timestamptz not null default now()
 );
+
+-- لو الجدول متعمل قبل كده من غير عمود الصور:
+-- alter table cars add column if not exists images text[] not null default '{}';
+
+-- مهم للأمان بعد التشغيل: شغّل supabase/security.sql كمان
 
 alter table categories enable row level security;
 alter table cars enable row level security;

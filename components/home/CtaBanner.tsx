@@ -4,10 +4,11 @@ import BookButton from "@/components/booking/BookButton";
 import Photo from "@/components/ui/Photo";
 import { useI18n } from "@/components/layout/LangProvider";
 
-export default function CtaBanner() {
+/** overlap=true: بيطلع فوق القسم اللي قبله (زي الرئيسية). false: مسافة عادية (صفحات الفئات والسيارات) */
+export default function CtaBanner({ overlap = true }: { overlap?: boolean }) {
   const { t } = useI18n();
   return (
-    <section className="container-x relative z-10 -mt-24">
+    <section className={`container-x relative z-10 ${overlap ? "-mt-24" : "mt-16"}`}>
       <div className="grid items-center gap-6 overflow-hidden rounded-3xl bg-cream shadow-xl md:grid-cols-[1.4fr_auto_1fr]">
         <div className="p-8 md:pe-0">
           <h2 className="text-2xl font-extrabold">{t.cta.title}</h2>

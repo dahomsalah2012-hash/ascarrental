@@ -17,7 +17,9 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-navy/95 backdrop-blur">
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
-        <Image src="/images/Logo.png" alt={t.brand} width={160} height={56} priority className="h-full w-auto" />
+        <Link href="/" aria-label={t.nav.home} className="block h-full shrink-0">
+          <Image src="/images/Logo.png" alt={t.brand} width={160} height={56} preload className="h-full w-auto" />
+        </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((l) => {

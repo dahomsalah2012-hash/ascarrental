@@ -27,6 +27,7 @@ export default function CarSlider({
   const [index, setIndex] = useState(0);
   const [hover, setHover] = useState(false);
   const [touching, setTouching] = useState(false);
+  const [failed, setFailed] = useState<Record<string, boolean>>({}); // صور اتمسحت أو مش بتحمّل
   const rootRef = useRef<HTMLDivElement>(null);
   const startX = useRef<number | null>(null);
 
@@ -92,15 +93,16 @@ export default function CarSlider({
       }}
     >
       {list.map((src, i) =>
-        i === current || i === next || i === prev ? (
+        (i === current || i === next || i === prev) && !failed[src] ? (
           <Image
             key={`${src}-${i}`}
             src={src}
             alt={alt}
             fill
             sizes={sizes}
-            priority={priority && i === 0}
+            preload={priority && i === 0}
             draggable={false}
+            onError={() => setFailed((f) => ({ ...f, [src]: true }))}
             className={`pointer-events-none object-contain transition-opacity duration-500 ${
               i === current ? "opacity-100" : "opacity-0"
             }`}
