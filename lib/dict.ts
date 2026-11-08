@@ -135,6 +135,14 @@ const ar = {
     driverNote: "متاحة بسائق أو بدون سائق",
     perks: ["تأمين شامل", "توصيل واستلام من المطار", "دعم على مدار الساعة"],
     similar: "سيارات قد تعجبك",
+    share: {
+      button: "مشاركة السيارة",
+      whatsapp: "مشاركة عبر واتساب",
+      facebook: "مشاركة على فيسبوك",
+      copy: "نسخ الرابط",
+      copied: "تم نسخ الرابط",
+      text: (name: string, year: number | null) => `${name}${yearText("موديل", year)} متاحة للإيجار من ASCarRental`,
+    },
     carIntro: (name: string, year: number | null) =>
       `استأجر ${name}${yearText("موديل", year)} بسائق أو بدون سائق، مع تأمين شامل وخدمة توصيل واستلام في القاهرة والجيزة والشيخ زايد.`,
     carMsg: (name: string, year: number | null) =>
@@ -288,6 +296,14 @@ const en: Dict = {
     driverNote: "Available with or without a driver",
     perks: ["Full insurance", "Airport pick-up & drop-off", "24/7 support"],
     similar: "You may also like",
+    share: {
+      button: "Share this car",
+      whatsapp: "Share on WhatsApp",
+      facebook: "Share on Facebook",
+      copy: "Copy link",
+      copied: "Link copied",
+      text: (name: string, year: number | null) => `The ${name}${yearText("model", year)} is available to rent from ASCarRental`,
+    },
     carIntro: (name: string, year: number | null) =>
       `Rent the ${name}${yearText("model", year)} with or without a driver, with full insurance and delivery in Cairo, Giza and Sheikh Zayed.`,
     carMsg: (name: string, year: number | null) =>

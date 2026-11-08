@@ -17,7 +17,8 @@ export default function CtaBanner({ overlap = true }: { overlap?: boolean }) {
         <BookButton className="mx-8 md:mx-0">
           <ArrowLeft size={16} className="ltr:rotate-180" /> {t.bookNow}
         </BookButton>
-        <Photo src="/images/cta-keys.jpg" alt={t.cta.alt} className="h-32 w-full md:h-full md:min-h-28" sizes="33vw" />
+        <Photo src="/images/cta-keys.jpg" alt={t.cta.alt} fit="cover" className="h-32 w-full md:h-full md:min-h-28"
+          sizes="(min-width: 768px) 33vw, 100vw" />
       </div>
     </section>
   );

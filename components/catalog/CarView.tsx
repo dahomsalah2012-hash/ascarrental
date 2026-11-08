@@ -13,9 +13,10 @@ import CtaBanner from "@/components/home/CtaBanner";
 import Breadcrumbs from "./Breadcrumbs";
 import CarCard from "./CarCard";
 import CarGallery from "./CarGallery";
+import ShareButton from "./ShareButton";
 import { useI18n } from "@/components/layout/LangProvider";
 import { pick } from "@/lib/dict";
-import { categoryPath } from "@/lib/routes";
+import { carPath, categoryPath } from "@/lib/routes";
 import { PHONE_TEL, whatsappUrl } from "@/data/contact";
 
 type Props = { car: Car; category: Category | null; related: Car[] };
@@ -127,6 +128,7 @@ export default function CarView({ car, category, related }: Props) {
                   <Phone size={18} /> {c.callUs}
                 </a>
               </div>
+              <ShareButton path={carPath(car)} title={fullName} text={c.share.text(name, car.year)} />
               <p className="flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-500">
                 <UserCheck size={14} /> {c.driverNote}
               </p>
