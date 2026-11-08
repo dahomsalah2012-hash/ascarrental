@@ -5,7 +5,13 @@ import FacebookIcon from "@/components/ui/FacebookIcon";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { useI18n } from "@/components/layout/LangProvider";
 
-type Props = { path: string; title: string; text: string };
+type Props = {
+  path: string;
+  title: string;
+  text: string;
+  compact?: boolean; // أيقونة صغيرة للكروت (القايمة بتفتح لفوق عشان حواف الكارد ما تقصهاش)
+  label?: string; // اسم الزرار لقارئ الشاشة في وضع الأيقونة
+};
 
 const ITEM =
   "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-emerald-50";
@@ -14,7 +20,7 @@ const ITEM =
  * زرار المشاركة: على الموبايل بيفتح قايمة المشاركة بتاعة الجهاز،
  * وعلى الكمبيوتر (أو لو الجهاز مش بيدعمها) بيفتح قايمة واتساب وفيسبوك ونسخ الرابط.
  */
-export default function ShareButton({ path, title, text }: Props) {
+export default function ShareButton({ path, title, text, compact = false, label }: Props) {
   const { t } = useI18n();
   const s = t.catalog.share;
   const [url, setUrl] = useState<string | null>(null); // null = القايمة مقفولة
@@ -81,14 +87,22 @@ export default function ShareButton({ path, title, text }: Props) {
   }
 
   return (
-    <div ref={rootRef} className="relative">
-      <button ref={triggerRef} type="button" onClick={onClick} aria-expanded={Boolean(url)}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-3 text-sm font-bold text-navy ring-1 ring-navy/15 transition-colors hover:bg-emerald-50">
-        <Share2 size={18} /> {s.button}
-      </button>
+    <div ref={rootRef} className={compact ? "relative shrink-0" : "relative"}>
+      {compact ? (
+        <button ref={triggerRef} type="button" onClick={onClick} aria-expanded={Boolean(url)}
+          aria-label={label ?? s.button} title={s.button}
+          className="flex size-10 items-center justify-center rounded-full text-navy ring-1 ring-navy/15 transition-colors hover:bg-emerald-50">
+          <Share2 size={18} />
+        </button>
+      ) : (
+        <button ref={triggerRef} type="button" onClick={onClick} aria-expanded={Boolean(url)}
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-3 text-sm font-bold text-navy ring-1 ring-navy/15 transition-colors hover:bg-emerald-50">
+          <Share2 size={18} /> {s.button}
+        </button>
+      )}
 
       {url && (
-        <ul className="absolute inset-x-0 top-full z-20 mt-2 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-black/10">
+        <ul className={`absolute z-20 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-black/10 ${compact ? "bottom-full end-0 mb-2 w-56" : "inset-x-0 top-full mt-2"}`}>
           <li>
             <a href={`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`} target="_blank"
               rel="noopener noreferrer" onClick={close} className={ITEM}>

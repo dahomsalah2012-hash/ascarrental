@@ -4,6 +4,7 @@ import { Fuel, Settings2, User } from "lucide-react";
 import type { Car } from "@/data/cars";
 import BookButton from "@/components/booking/BookButton";
 import CarSlider from "@/components/ui/CarSlider";
+import ShareButton from "./ShareButton";
 import { useI18n } from "@/components/layout/LangProvider";
 import { pick } from "@/lib/dict";
 import { carPath } from "@/lib/routes";
@@ -16,16 +17,22 @@ export default function CarCard({ car, sizes = "(min-width: 1024px) 33vw, (min-w
   const c18 = t.categories;
   const name = pick(lang, car.name, car.nameEn);
   const href = carPath(car);
+  const fullName = car.year ? `${name} ${car.year}` : name;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md">
-      <CarSlider images={car.images} alt={car.year ? `${name} ${car.year}` : name} sizes={sizes}
-        className="aspect-[16/10] w-full" />
+      <CarSlider images={car.images} alt={fullName} sizes={sizes} className="aspect-[16/10] w-full" />
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-extrabold">
-          <Link href={href} className="transition-colors hover:text-brand-ink">{name}</Link>
-        </h3>
-        {car.year && <p className="mt-1 text-sm font-bold text-brand-ink">{c18.model} {car.year}</p>}
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="text-lg font-extrabold">
+              <Link href={href} className="transition-colors hover:text-brand-ink">{name}</Link>
+            </h3>
+            {car.year && <p className="mt-1 text-sm font-bold text-brand-ink">{c18.model} {car.year}</p>}
+          </div>
+          <ShareButton compact path={href} title={fullName} text={t.catalog.share.text(name, car.year)}
+            label={`${t.catalog.share.button} - ${fullName}`} />
+        </div>
         <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
           <span className="flex items-center gap-1"><User size={14} /> {car.seats} {c18.seats}</span>
           <span className="flex items-center gap-1"><Settings2 size={14} /> {t.transmission[car.transmission] ?? car.transmission}</span>
