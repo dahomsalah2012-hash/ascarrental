@@ -19,6 +19,7 @@ const carFromRow = (r: any): Car => {
     fuel: r.fuel,
     features: r.features ?? [],
     isActive: r.is_active,
+    createdAt: r.created_at ?? undefined,
   };
 };
 

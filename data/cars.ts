@@ -11,4 +11,5 @@ export type Car = {
   fuel: string | null;
   features: string[];
   isActive: boolean;
+  createdAt?: string; // تاريخ الإضافة من قاعدة البيانات (للـ sitemap)
 };

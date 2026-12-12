@@ -65,10 +65,16 @@ export default function CategoriesSection({ categories, cars: allCars }: Props) 
                 <span className="flex items-center gap-1"><Briefcase size={14} /> {c.bags} {c18.bags}</span>
               </p>
               <div className="px-5">
-                <button onClick={() => setSelected(c.slug)} aria-pressed={active}
-                  className={`mt-4 w-full rounded-xl border border-brand px-5 py-2.5 text-sm font-bold transition-colors ${active ? "bg-brand text-navy-deep" : "text-navy hover:bg-brand hover:text-navy-deep"}`}>
+                {/* رابط حقيقي عشان جوجل، بس الضغطة العادية بتفتح السيارات في نفس الصفحة */}
+                <Link href={categoryPath(c.slug)} aria-current={active ? "true" : undefined}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // فتح في تاب جديد
+                    e.preventDefault();
+                    setSelected(c.slug);
+                  }}
+                  className={`mt-4 inline-block w-full rounded-xl border border-brand px-5 py-2.5 text-sm font-bold transition-colors ${active ? "bg-brand text-navy-deep" : "text-navy hover:bg-brand hover:text-navy-deep"}`}>
                   {c18.browse}
-                </button>
+                </Link>
               </div>
             </article>
           );
