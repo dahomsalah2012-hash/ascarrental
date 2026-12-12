@@ -11,7 +11,7 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import CtaBanner from "@/components/home/CtaBanner";
 import Breadcrumbs from "./Breadcrumbs";
-import CarCard from "./CarCard";
+import CarGrid from "./CarGrid";
 import CarGallery from "./CarGallery";
 import ShareButton from "./ShareButton";
 import { useI18n } from "@/components/layout/LangProvider";
@@ -161,9 +161,7 @@ export default function CarView({ car, category, related }: Props) {
               </Link>
             )}
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((r) => <CarCard key={r.id} car={r} />)}
-          </div>
+          <CarGrid cars={related} className="mt-8" />
         </section>
       )}
 

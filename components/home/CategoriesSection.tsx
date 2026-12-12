@@ -6,7 +6,7 @@ import type { Category } from "@/data/categories";
 import type { Car } from "@/data/cars";
 import Photo from "@/components/ui/Photo";
 import SectionTitle from "@/components/ui/SectionTitle";
-import CarCard from "@/components/catalog/CarCard";
+import CarGrid from "@/components/catalog/CarGrid";
 import { pick } from "@/lib/dict";
 import { categoryPath } from "@/lib/routes";
 import { useI18n } from "@/components/layout/LangProvider";
@@ -100,9 +100,7 @@ export default function CategoriesSection({ categories, cars: allCars }: Props) 
             {cars.length === 0 ? (
               <p className="mt-6 text-slate-600">{c18.empty}</p>
             ) : (
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {cars.map((car) => <CarCard key={car.id} car={car} />)}
-              </div>
+              <CarGrid cars={cars} className="mt-6" />
             )}
           </div>
         )}

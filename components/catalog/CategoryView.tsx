@@ -10,7 +10,7 @@ import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import HowItWorks from "@/components/home/HowItWorks";
 import CtaBanner from "@/components/home/CtaBanner";
 import Breadcrumbs from "./Breadcrumbs";
-import CarCard from "./CarCard";
+import CarGrid from "./CarGrid";
 import { useI18n } from "@/components/layout/LangProvider";
 import { pick } from "@/lib/dict";
 import { categoryPath } from "@/lib/routes";
@@ -113,9 +113,7 @@ export default function CategoryView({ category, categories, cars }: Props) {
             </div>
           </div>
         ) : (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {cars.map((car) => <CarCard key={car.id} car={car} />)}
-          </div>
+          <CarGrid cars={cars} className="mt-8" />
         )}
       </section>
 

@@ -4,10 +4,17 @@ import Image from "next/image";
 
 const SWIPE_THRESHOLD = 40; // أقل مسافة سحب (بالبكسل) تتحسب swipe
 
+// مع fitFirstImage: النسبة لحد ما الصورة تحمّل، وأقصى/أقل نسبة عشان صورة طويلة أوي أو عريضة أوي ما تبوظش الكارت
+const DEFAULT_RATIO = 4 / 3;
+const MIN_RATIO = 3 / 4;
+const MAX_RATIO = 2;
+
 type Props = {
   images: string[];
   alt: string;
-  className?: string; // لازم يحدد الحجم، مثلًا "aspect-[16/10] w-full"
+  className?: string; // لازم يحدد الحجم، مثلًا "aspect-[16/10] w-full" (أو العرض بس مع fitFirstImage)
+  /** طول السلايدر بياخد نسبة أول صورة، وكل الصور بتملا المساحة (object-cover) */
+  fitFirstImage?: boolean;
   sizes?: string;
   interval?: number;
   priority?: boolean;
@@ -20,6 +27,7 @@ export default function CarSlider({
   sizes = "(min-width: 1024px) 33vw, 100vw",
   interval = 4000,
   priority,
+  fitFirstImage = false,
 }: Props) {
   const list = images.filter(Boolean);
   const count = list.length;
@@ -28,6 +36,7 @@ export default function CarSlider({
   const [hover, setHover] = useState(false);
   const [touching, setTouching] = useState(false);
   const [failed, setFailed] = useState<Record<string, boolean>>({}); // صور اتمسحت أو مش بتحمّل
+  const [ratio, setRatio] = useState<number | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const startX = useRef<number | null>(null);
 
@@ -72,8 +81,18 @@ export default function CarSlider({
     setTouching(false);
   }
 
+  const lead = list.find((src) => !failed[src]); // الصورة اللي الكارت بياخد نسبتها
+  const frameStyle = fitFirstImage ? { aspectRatio: ratio ?? DEFAULT_RATIO } : undefined;
+  const fit = fitFirstImage ? "object-cover" : "object-contain";
+
+  function onImageLoad(src: string, img: HTMLImageElement) {
+    if (!fitFirstImage || src !== lead || !img.naturalWidth || !img.naturalHeight) return;
+    const r = img.naturalWidth / img.naturalHeight;
+    setRatio(Math.min(MAX_RATIO, Math.max(MIN_RATIO, r)));
+  }
+
   if (count === 0) {
-    return <div className={`relative overflow-hidden bg-slate-100 ${className}`} />;
+    return <div className={`relative overflow-hidden bg-slate-100 ${className}`} style={frameStyle} />;
   }
 
   const next = (current + 1) % count;
@@ -83,6 +102,7 @@ export default function CarSlider({
     <div
       ref={rootRef}
       className={`relative touch-pan-y select-none overflow-hidden bg-white ${className}`}
+      style={frameStyle}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerCancel}
@@ -102,8 +122,9 @@ export default function CarSlider({
             sizes={sizes}
             preload={priority && i === 0}
             draggable={false}
+            onLoad={(e) => onImageLoad(src, e.currentTarget)}
             onError={() => setFailed((f) => ({ ...f, [src]: true }))}
-            className={`pointer-events-none object-contain transition-opacity duration-500 ${
+            className={`pointer-events-none ${fit} transition-opacity duration-500 ${
               i === current ? "opacity-100" : "opacity-0"
             }`}
           />

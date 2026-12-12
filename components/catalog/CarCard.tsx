@@ -21,7 +21,7 @@ export default function CarCard({ car, sizes = "(min-width: 1024px) 33vw, (min-w
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md">
-      <CarSlider images={car.images} alt={fullName} sizes={sizes} className="aspect-[16/10] w-full" />
+      <CarSlider images={car.images} alt={fullName} sizes={sizes} fitFirstImage className="w-full" />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
