@@ -50,7 +50,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="container-x flex flex-col gap-1 pb-4 lg:hidden">
+        <nav className="container-x flex max-h-[calc(100dvh-72px)] flex-col gap-1 overflow-y-auto pb-4 lg:hidden">
           {NAV_LINKS.map((l) => (
             <Link key={l.key} href={l.href} onClick={() => setOpen(false)}
               className="rounded-lg px-3 py-2 text-white/90 hover:bg-white/10">

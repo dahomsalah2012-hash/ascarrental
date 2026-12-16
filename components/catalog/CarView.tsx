@@ -78,18 +78,19 @@ export default function CarView({ car, category, related }: Props) {
 
       {/* الصور + التفاصيل والحجز */}
       <section className="container-x relative z-10 -mt-20">
-        <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+        {/* minmax(0): عشان شريط الصور المصغرة يعمل سكرول جوه مكانه وما يفردش الصفحة على الموبايل */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start">
           <div className="rounded-3xl bg-white p-3 shadow-xl ring-1 ring-black/5 md:p-4 lg:sticky lg:top-24">
             <CarGallery images={car.images} alt={fullName} />
           </div>
 
-          <div className="rounded-3xl bg-white p-6 shadow-xl ring-1 ring-black/5">
+          <div className="rounded-3xl bg-white p-4 shadow-xl ring-1 ring-black/5 sm:p-6">
             <p className="text-sm leading-relaxed text-slate-600">{c.carIntro(name, car.year)}</p>
 
             <h2 className="mt-6 text-lg font-extrabold">{c.specs}</h2>
-            <dl className="mt-3 grid grid-cols-2 gap-3">
+            <dl className="mt-3 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
               {specs.map(({ icon: Icon, label, value }) => (
-                <div key={label} className="flex items-center gap-3 rounded-2xl bg-emerald-50/70 p-3 odd:last:col-span-2">
+                <div key={label} className="flex items-center gap-2 rounded-2xl bg-emerald-50/70 p-2.5 min-[360px]:odd:last:col-span-2 sm:gap-3 sm:p-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand-ink ring-1 ring-brand/30">
                     <Icon size={20} strokeWidth={1.8} />
                   </span>

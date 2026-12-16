@@ -90,7 +90,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
         <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 p-4 sm:items-center"
           onClick={close} role="presentation">
           <div role="dialog" aria-modal="true" aria-label={b.title} onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
+            className="max-h-full w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-xl font-extrabold">{b.title}</h2>
